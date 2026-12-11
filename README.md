@@ -48,7 +48,7 @@ Script cập nhật HTML menu/preview/legend, nút chọn món, catalog đặt h
 
 Lịch 24/10 được giữ đến hết 07/11/2026. Từ 08/11/2026: thứ Hai nghỉ; thứ Ba–Năm 11:30–22:00; thứ Sáu–Chủ nhật 11:30–22:30. Có ghi chú giờ ngày lễ có thể thay đổi. Restaurant JSON-LD có validThrough/validFrom; form chọn lịch theo ngày đặt bàn, cả trước khi lịch mới có hiệu lực. Bảng giờ cũ tự ẩn từ 08/11 theo Europe/Berlin.
 
-Thông báo ưu đãi 20% hiển thị đến hết ngày 07/11/2026 (giờ Đức), tự ẩn khi sang ngày 08/11. Chỉ hiển thị thông báo theo xác nhận của khách; giá menu/catalog/giỏ hàng không tự giảm. Không tự đặt ngày bắt đầu hoặc điều kiện ưu đãi chưa được cung cấp. Tab đang mở cập nhật tại ranh giới phút và khi trở lại từ nền. Khi JavaScript tắt, hai lịch vẫn có ngày hiệu lực rõ ràng, thông báo ưu đãi mặc định ẩn.
+Thông báo giảm 20% cho tất cả món ăn, trừ đồ uống, hiển thị từ 11/12/2026 đến hết 02/01/2027 theo giờ Đức. Giá trong thực đơn và giỏ hàng là giá niêm yết. Tab đang mở cập nhật tại ranh giới phút và khi trở lại từ nền. Khi JavaScript tắt, hai lịch vẫn có ngày hiệu lực rõ ràng và thông báo ưu đãi mặc định ẩn.
 
 QR SVG ở footer tiếp tục mở Google Maps theo địa chỉ đang có. Xem `docs/client-updates.md`.
 

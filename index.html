@@ -18,11 +18,11 @@
   <link rel="preload" href="assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/menu-sushi-1536.webp" as="image" imagesrcset="assets/menu-sushi-640.webp 640w, assets/menu-sushi-960.webp 960w, assets/menu-sushi-1536.webp 1415w" imagesizes="(max-width: 767px) 100vw, 62vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261211">
   <link rel="stylesheet" href="holiday.css">
   <script src="dialogs.js" defer></script>
   <script src="contact.js?v=20261126-whatsapp" defer></script>
-  <script src="calendar.js" defer></script>
+  <script src="calendar.js?v=20261211" defer></script>
   <script src="app.js" defer></script>
   <script src="orders.js?v=20261126-whatsapp" defer></script>
   <script src="reservations.js" defer></script>
@@ -56,7 +56,12 @@
 
   <main id="main">
     <section class="hero" id="start" aria-labelledby="hero-title">
-      <aside class="promotion-notice" id="promotion-notice" data-valid-through="2026-11-07" aria-label="Aktuelles Angebot" hidden><strong>20% Rabatt</strong><p>Bis einschließlich <time datetime="2026-11-07">07.11.2026</time><span>Die Aktion endet am Ende des Tages.</span></p></aside>
+      <aside class="promotion-notice" id="promotion-notice" data-valid-from="2026-12-11" data-valid-through="2027-01-02" aria-label="Aktuelles Angebot" hidden>
+        <strong>20&nbsp;% Rabatt</strong>
+        <p>Auf alle Speisen. Getränke ausgenommen.
+          <span><time datetime="2026-12-11">11.12.2026</time> – <time datetime="2027-01-02">02.01.2027</time></span>
+        </p>
+      </aside>
       <div class="hero-masthead">
         <a class="text-link holiday-reopen" href="#feiertagszeiten" data-open-holiday hidden>Unsere Öffnungszeiten zu den Festtagen <span aria-hidden="true">↗</span></a>
         <div class="hero-kicker"><p class="eyebrow">VIETNAMESISCHE & JAPANISCHE KÜCHE</p><span class="eyebrow">ERWITTE, DEUTSCHLAND</span></div>

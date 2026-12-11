@@ -32,7 +32,10 @@
     periods.forEach(period => { period.hidden = !!period.dataset.validThrough && date > period.dataset.validThrough; });
     const active = periods.find(period => validOn({validFrom: period.dataset.validFrom, validThrough: period.dataset.validThrough}, date));
     if (active) document.querySelector('#hero-hours').textContent = active.dataset.shortHours;
-    if (promotion) promotion.hidden = date > promotion.dataset.validThrough;
+    if (promotion) {
+      const {validFrom, validThrough} = promotion.dataset;
+      promotion.hidden = !validOn({validFrom, validThrough}, date);
+    }
     if (lastDate && date !== lastDate) document.dispatchEvent(new Event('restaurant-calendar-change'));
     lastDate = date;
     // Berlin midnight aligns with a UTC minute. Refresh at the next minute boundary,
