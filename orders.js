@@ -262,7 +262,7 @@
         return `${line.quantity} × ${variant?.code || item.code} ${item.name}${options.length ? ' (' + options.join(' · ') + ')' : ''} — ${money(unitPrice(line) * line.quantity)}`;
       }),
       '',
-      `Summe der Bestellung: ${money(total())}`,
+      `Summe vor Rabatt: ${money(total())}`,
     ];
     const name = document.querySelector('#customer-name').value.trim();
     const phone = document.querySelector('#customer-phone').value.trim();

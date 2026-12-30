@@ -34,22 +34,22 @@
         dateField.setCustomValidity('Bitte wählen Sie ein Datum ab heute.');
       } else {
         const dayName = new Intl.DateTimeFormat('de-DE', {weekday: 'long', timeZone: 'Europe/Berlin'}).format(date);
-        const hours = calendar.forDate(dateField.value);
-        if (!hours || hours.opens === hours.closes) {
-          const message = hours?.description || `${dayName} ist Ruhetag. Bitte wählen Sie einen anderen Tag.`;
+        const hours = calendar.forDate(dateField.value) || [];
+        const sessions = hours.filter(period => period.opens < period.closes);
+        if (!sessions.length) {
+          const message = hours[0]?.description || `${dayName} ist Ruhetag. Bitte wählen Sie einen anderen Tag.`;
           dateField.setCustomValidity(message);
           hoursHint.textContent = `${message} ${holidayNote}`;
         } else {
-          hoursHint.textContent = `Öffnungszeiten an diesem Tag: ${hours.opens}–${hours.closes} Uhr. ${holidayNote} Ihre Anfrage wird vom Restaurant bestätigt.`;
-          timeField.min = hours.opens;
-          const latest = minutes(hours.closes) - 1;
+          const times = sessions.map(period => `${period.opens}–${period.closes}`).join(' und ');
+          hoursHint.textContent = `Öffnungszeiten an diesem Tag: ${times} Uhr. ${holidayNote} Ihre Anfrage wird vom Restaurant bestätigt.`;
+          timeField.min = sessions[0].opens;
+          const latest = minutes(sessions[sessions.length - 1].closes) - 1;
           timeField.max = `${String(Math.floor(latest / 60)).padStart(2, '0')}:${String(latest % 60).padStart(2, '0')}`;
           if (timeField.value) {
             const wanted = minutes(timeField.value);
-            if (wanted < minutes(hours.opens) || wanted >= minutes(hours.closes))
-              timeField.setCustomValidity(`Bitte wählen Sie eine Zeit ab ${hours.opens} und vor ${hours.closes} Uhr.`);
-            else if (dateField.value === today && wanted <= Number(now.hour) * 60 + Number(now.minute))
-              timeField.setCustomValidity('Diese Zeit liegt in der Vergangenheit. Bitte wählen Sie eine spätere Zeit.');
+            if (!sessions.some(period => timeField.value >= period.opens && timeField.value < period.closes)) timeField.setCustomValidity(`Bitte wählen Sie eine Zeit innerhalb unserer Öffnungszeiten (${times} Uhr).`);
+            else if (dateField.value === today && wanted <= Number(now.hour) * 60 + Number(now.minute)) timeField.setCustomValidity('Diese Zeit liegt in der Vergangenheit. Bitte wählen Sie eine spätere Zeit.');
           }
         }
       }

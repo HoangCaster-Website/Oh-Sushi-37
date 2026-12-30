@@ -24,21 +24,24 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
     const date = new Date(`${value}T12:00:00Z`);
     if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) return null;
-    const special = specialHours.find(entry => validOn(entry, value));
-    if (special) return special;
+    const special = specialHours.filter(entry => validOn(entry, value));
+    if (special.length) return special;
     const day = weekday.format(date);
-    return schedule.find(entry => validOn(entry, value) && [].concat(entry.dayOfWeek).some(item => item.split('/').pop() === day)) || null;
+    return schedule.filter(entry => validOn(entry, value) && [].concat(entry.dayOfWeek).some(item => item.split('/').pop() === day));
   }
   const minutes = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 
   function pickupSlots(date, minutesNow, prep = 30, step = 30, buffer = 15) {
-    const hours = forDate(date);
-    if (!hours || hours.opens === hours.closes) return {earliest: null, slots: []};
-    const closes = minutes(hours.closes) - buffer;
-    const earliest = Math.max(minutesNow, minutes(hours.opens)) + prep;
     const slots = [];
-    for (let time = Math.ceil(earliest / step) * step; time <= closes; time += step) slots.push(time);
-    return {earliest: earliest <= closes ? earliest : null, slots};
+    let earliest = null;
+    for (const period of forDate(date) || []) {
+      const closes = minutes(period.closes) - buffer;
+      const ready = Math.max(minutesNow, minutes(period.opens)) + prep;
+      if (ready > closes) continue;
+      if (earliest === null) earliest = ready;
+      for (let time = Math.ceil(ready / step) * step; time <= closes; time += step) slots.push(time);
+    }
+    return {earliest, slots};
   }
   window.RestaurantCalendar = {now, forDate, pickupSlots};
 

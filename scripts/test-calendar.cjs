@@ -20,24 +20,17 @@ const context = {
 };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'calendar.js'), 'utf8'), context);
 const calendar = context.window.RestaurantCalendar;
-for (const day of ['2026-12-24', '2026-12-25', '2027-01-01']) {
-  const hours = calendar.forDate(day);
-  assert.equal(hours?.opens, hours?.closes, `${day}: restaurant must be closed for the holiday`);
-}
-const reopening = calendar.forDate('2026-12-26');
-assert.equal(reopening.opens, '17:00', '26 December: reopen at 17:00');
-assert.equal(reopening.closes, '22:30', '26 December: keep the regular Saturday closing time');
-for (const [day, opens, closes] of [
-  ['2026-12-23', '11:30', '22:00'],
-  ['2026-12-27', '11:30', '22:30'],
-  ['2026-12-28', '00:00', '00:00'],
-  ['2027-01-02', '11:30', '22:30'],
-  ['2026-11-02', '08:00', '22:00'],
-  ['2026-11-03', '00:00', '00:00'],
+const closed = ['00:00–00:00'];
+const split = ['11:30–15:00', '17:00–22:00'];
+for (const [day, expected] of [
+  ['2026-11-02', ['08:00–22:00']], ['2026-11-03', closed],
+  ['2026-12-23', ['11:30–22:00']], ['2026-12-24', closed], ['2026-12-25', closed],
+  ['2026-12-26', ['17:00–22:30']], ['2026-12-27', ['11:30–22:30']], ['2026-12-28', closed],
+  ['2026-12-31', ['11:30–22:00']], ['2027-01-01', ['11:30–22:00']],
+  ['2027-01-02', ['11:30–22:00']], ['2027-01-03', ['11:30–22:00']],
+  ['2027-01-04', split], ['2027-01-05', split], ['2027-01-06', closed], ['2027-01-07', split],
 ]) {
-  const hours = calendar.forDate(day);
-  assert.equal(hours.opens, opens, `${day}: correct opening`);
-  assert.equal(hours.closes, closes, `${day}: correct closing`);
+  assert.deepEqual(Array.from(calendar.forDate(day), period => `${period.opens}–${period.closes}`), expected, day);
 }
 assert.equal(calendar.forDate('2026-02-30'), null);
 const min = (h, m) => h * 60 + m;
@@ -54,4 +47,8 @@ assert.equal(fmt(calendar.pickupSlots('2026-12-23', min(11, 0)).slots.slice(0, 2
 assert.equal(calendar.pickupSlots('2026-12-26', min(10, 0)).slots[0], min(17, 30), 'pickup: holiday opening 17:00 + 30 min');
 assert.equal(JSON.stringify(calendar.pickupSlots('2026-12-23', min(21, 40))), '{"earliest":null,"slots":[]}', 'pickup: too late today');
 assert.equal(JSON.stringify(calendar.pickupSlots('2026-12-25', min(12, 0))), '{"earliest":null,"slots":[]}', 'pickup: closed day');
-console.log('Calendar: holiday exceptions, reopening and regular schedules passed.');
+const splitDay = calendar.pickupSlots('2027-01-04', min(11, 0));
+assert.equal(fmt(splitDay.slots.filter(t => t >= min(14, 0) && t <= min(18, 0))), '14:00 14:30 17:30 18:00');
+assert.equal(calendar.pickupSlots('2027-01-04', min(15, 30)).earliest, min(17, 30));
+assert.equal(calendar.pickupSlots('2027-01-06', min(12, 0)).earliest, null);
+console.log('Calendar and pickup checks passed.');

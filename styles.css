@@ -343,6 +343,20 @@ h2 {
 .promotion-notice time {
   white-space: nowrap;
 }
+.weekly-notice strong {
+  display: block;
+  font: 600 clamp(25px, 3vw, 36px) / 1.2 var(--serif);
+}
+.weekly-notice .text-link {
+  margin: 7px 0;
+}
+#wochenplan {
+  scroll-margin-top: 95px;
+}
+#wochenplan dd {
+  text-align: right;
+  white-space: nowrap;
+}
 /* A quiet wordmark, framed photography and generous black space. */
 .hero {
   padding-top: calc(var(--header-height) + 44px);
