@@ -12,14 +12,20 @@
   const calendar = window.RestaurantCalendar;
   const {open} = window.RestaurantDialogs;
   const {openDraft, copyDraft} = window.RestaurantContact;
-  const minutes = time => { const [h, m] = time.split(':').map(Number); return h * 60 + m; };
+  const minutes = time => {
+    const [h, m] = time.split(':').map(Number);
+    return h * 60 + m;
+  };
 
   function validate() {
     const now = calendar.now();
     const today = now.date;
     dateField.min = today;
-    dateField.setCustomValidity(''); timeField.setCustomValidity(''); guestsField.setCustomValidity('');
-    timeField.removeAttribute('min'); timeField.removeAttribute('max');
+    dateField.setCustomValidity('');
+    timeField.setCustomValidity('');
+    guestsField.setCustomValidity('');
+    timeField.removeAttribute('min');
+    timeField.removeAttribute('max');
     const holidayNote = 'An Feiertagen können die Öffnungszeiten abweichen.';
     hoursHint.textContent = `Bitte wählen Sie ein Datum. ${holidayNote}`;
     if (dateField.value) {
@@ -40,8 +46,10 @@
           timeField.max = `${String(Math.floor(latest / 60)).padStart(2, '0')}:${String(latest % 60).padStart(2, '0')}`;
           if (timeField.value) {
             const wanted = minutes(timeField.value);
-            if (wanted < minutes(hours.opens) || wanted >= minutes(hours.closes)) timeField.setCustomValidity(`Bitte wählen Sie eine Zeit ab ${hours.opens} und vor ${hours.closes} Uhr.`);
-            else if (dateField.value === today && wanted <= Number(now.hour) * 60 + Number(now.minute)) timeField.setCustomValidity('Diese Zeit liegt in der Vergangenheit. Bitte wählen Sie eine spätere Zeit.');
+            if (wanted < minutes(hours.opens) || wanted >= minutes(hours.closes))
+              timeField.setCustomValidity(`Bitte wählen Sie eine Zeit ab ${hours.opens} und vor ${hours.closes} Uhr.`);
+            else if (dateField.value === today && wanted <= Number(now.hour) * 60 + Number(now.minute))
+              timeField.setCustomValidity('Diese Zeit liegt in der Vergangenheit. Bitte wählen Sie eine spätere Zeit.');
           }
         }
       }
@@ -50,32 +58,53 @@
     if (guestsField.value && (!Number.isSafeInteger(guests) || guests < 1)) guestsField.setCustomValidity('Bitte geben Sie eine ganze Gästezahl ab 1 ein.');
   }
   function validRequest() {
-    nameField.value = nameField.value.trim(); phoneField.value = phoneField.value.trim();
+    nameField.value = nameField.value.trim();
+    phoneField.value = phoneField.value.trim();
     validate();
     return form.reportValidity();
   }
   function requestText() {
     const date = new Date(`${dateField.value}T12:00:00Z`);
-    const formatted = new Intl.DateTimeFormat('de-DE', {timeZone: 'Europe/Berlin', weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit'}).format(date);
-    const lines = ['Reservierungsanfrage — Oh! Sushi 37', '', `Datum: ${formatted}`, `Zeitwunsch: ${timeField.value} Uhr (Ortszeit Erwitte)`, `Gäste: ${guestsField.value}`, '', `Name: ${nameField.value}`, `Telefon: ${phoneField.value}`];
+    const formatted = new Intl.DateTimeFormat('de-DE', {timeZone: 'Europe/Berlin', weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit'}).format(
+      date,
+    );
+    const lines = [
+      'Reservierungsanfrage — Oh! Sushi 37',
+      '',
+      `Datum: ${formatted}`,
+      `Zeitwunsch: ${timeField.value} Uhr (Ortszeit Erwitte)`,
+      `Gäste: ${guestsField.value}`,
+      '',
+      `Name: ${nameField.value}`,
+      `Telefon: ${phoneField.value}`,
+    ];
     const notes = document.querySelector('#booking-notes').value.trim();
     if (notes) lines.push('', `Anmerkungen: ${notes}`);
     lines.push('', 'Bitte bestätigen Sie, ob Sie einen Tisch für uns reservieren können. Vielen Dank!');
     return lines.join('\n');
   }
-  document.querySelectorAll('[data-open-reservation]').forEach(link => link.addEventListener('click', event => {
-    event.preventDefault(); validate();
-    feedback.textContent = '';
-    document.querySelector('#booking-manual-copy').hidden = true;
-    open(dialog, link);
-  }));
-  [dateField, timeField, guestsField].forEach(field => field.addEventListener('input', () => { validate(); feedback.textContent = ''; }));
+  document.querySelectorAll('[data-open-reservation]').forEach(link =>
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      validate();
+      feedback.textContent = '';
+      document.querySelector('#booking-manual-copy').hidden = true;
+      open(dialog, link);
+    }),
+  );
+  [dateField, timeField, guestsField].forEach(field =>
+    field.addEventListener('input', () => {
+      validate();
+      feedback.textContent = '';
+    }),
+  );
   document.addEventListener('restaurant-calendar-change', validate);
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!validRequest()) return;
     openDraft('Reservierungsanfrage — Oh! Sushi 37', requestText());
-    feedback.textContent = 'Bitte senden Sie den Entwurf in Ihrem E-Mail-Programm. Ihre Reservierung ist erst nach Rückmeldung bestätigt. Falls sich kein Programm öffnet, kopieren Sie die Anfrage oder rufen Sie uns an.';
+    feedback.textContent =
+      'Bitte senden Sie den Entwurf in Ihrem E-Mail-Programm. Ihre Reservierung ist erst nach Rückmeldung bestätigt. Falls sich kein Programm öffnet, kopieren Sie die Anfrage oder rufen Sie uns an.';
   });
   document.querySelector('#copy-reservation').addEventListener('click', async () => {
     if (!validRequest()) return;

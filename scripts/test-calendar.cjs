@@ -7,12 +7,16 @@ const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const schema = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
 const context = {
-  Intl, Date, window: {addEventListener() {}},
+  Intl,
+  Date,
+  window: {addEventListener() {}},
   document: {
-    querySelector: selector => selector.includes('ld+json') ? {textContent: schema} : null,
-    querySelectorAll: () => [], addEventListener() {},
+    querySelector: selector => (selector.includes('ld+json') ? {textContent: schema} : null),
+    querySelectorAll: () => [],
+    addEventListener() {},
   },
-  setTimeout() {}, clearTimeout() {},
+  setTimeout() {},
+  clearTimeout() {},
 };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'calendar.js'), 'utf8'), context);
 const calendar = context.window.RestaurantCalendar;

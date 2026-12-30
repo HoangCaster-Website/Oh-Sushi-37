@@ -22,8 +22,10 @@
     else if (restoreFocus) toggle.focus();
   }
   toggle.addEventListener('click', () => setNav(!navOpen));
-  document.addEventListener('before-service-open', () => { if (navOpen) setNav(false); });
-  mobileNav.addEventListener('click', (event) => {
+  document.addEventListener('before-service-open', () => {
+    if (navOpen) setNav(false);
+  });
+  mobileNav.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
     setNav(false);
@@ -35,17 +37,27 @@
       }
     }
   });
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener('keydown', event => {
     if (!navOpen) return;
-    if (event.key === 'Escape') { setNav(false, true); return; }
+    if (event.key === 'Escape') {
+      setNav(false, true);
+      return;
+    }
     if (event.key !== 'Tab') return;
     const elements = [toggle, ...mobileNav.querySelectorAll('a')];
     const first = elements[0];
     const last = elements[elements.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
-  desktopQuery.addEventListener('change', (event) => { if (event.matches && navOpen) setNav(false); });
+  desktopQuery.addEventListener('change', event => {
+    if (event.matches && navOpen) setNav(false);
+  });
   const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 80);
   window.addEventListener('scroll', updateHeader, {passive: true});
   updateHeader();
@@ -59,8 +71,25 @@
   const status = document.querySelector('.menu-status');
   const noResults = document.querySelector('.no-results');
   const subnav = document.querySelector('.menu-subnav');
-  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('de').replace(/ß/g, 'ss');
-  const searchable = new Map(categories.flatMap(category => [...category.querySelectorAll('.menu-dish')].map(dish => [dish, normalize([...dish.children].filter(node => !node.classList.contains('dish-order')).map(node => node.textContent).join(' '))])));
+  const normalize = text =>
+    text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase('de')
+      .replace(/ß/g, 'ss');
+  const searchable = new Map(
+    categories.flatMap(category =>
+      [...category.querySelectorAll('.menu-dish')].map(dish => [
+        dish,
+        normalize(
+          [...dish.children]
+            .filter(node => !node.classList.contains('dish-order'))
+            .map(node => node.textContent)
+            .join(' '),
+        ),
+      ]),
+    ),
+  );
   let selected = 'group-vorspeisen';
   let searchTimer;
 
@@ -86,7 +115,8 @@
         }
         group.hidden = !visible;
       });
-      const matchesCategory = selected === 'all' || category.dataset.category === selected || category.dataset.menuType === selected || category.dataset.menuGroup === selected;
+      const matchesCategory =
+        selected === 'all' || category.dataset.category === selected || category.dataset.menuType === selected || category.dataset.menuGroup === selected;
       category.hidden = !matchesCategory || categoryCount === 0;
       if (!category.hidden) count += categoryCount;
     });
@@ -115,22 +145,32 @@
     if (clearSearch) search.value = '';
     filterMenu();
   }
-  const scrollToMenu = () => document.querySelector('#menu-content').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});
-  categoryLinks.forEach(link => link.addEventListener('click', event => {
-    event.preventDefault();
-    selectCategory(link.dataset.category);
-    if (groups.has(selected)) history.replaceState(null, '', `#${selected}`);
-    if (innerWidth < 768 && link.classList.contains('category-overview')) scrollToMenu();
-  }));
+  const scrollToMenu = () =>
+    document
+      .querySelector('#menu-content')
+      .scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});
+  categoryLinks.forEach(link =>
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      selectCategory(link.dataset.category);
+      if (groups.has(selected)) history.replaceState(null, '', `#${selected}`);
+      if (innerWidth < 768 && link.classList.contains('category-overview')) scrollToMenu();
+    }),
+  );
   categorySelect.addEventListener('change', () => selectCategory(categorySelect.value));
-  document.querySelectorAll('[data-start-order]').forEach(link => link.addEventListener('click', event => {
-    event.preventDefault();
-    scrollToMenu();
-    (innerWidth < 768 ? categorySelect : search).focus({preventScroll: true});
-  }));
+  document.querySelectorAll('[data-start-order]').forEach(link =>
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      scrollToMenu();
+      (innerWidth < 768 ? categorySelect : search).focus({preventScroll: true});
+    }),
+  );
   search.addEventListener('input', () => {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => { selected = 'all'; filterMenu(); }, 120);
+    searchTimer = setTimeout(() => {
+      selected = 'all';
+      filterMenu();
+    }, 120);
   });
   searchClear.addEventListener('click', () => {
     clearTimeout(searchTimer);
@@ -138,17 +178,22 @@
     filterMenu();
     search.focus();
   });
-  document.querySelectorAll('[data-show-category]').forEach(link => link.addEventListener('click', event => {
-    selectCategory(link.dataset.showCategory);
-    if (groups.has(selected)) {
-      event.preventDefault();
-      history.replaceState(null, '', `#${selected}`);
-      scrollToMenu();
-    }
-  }));
+  document.querySelectorAll('[data-show-category]').forEach(link =>
+    link.addEventListener('click', event => {
+      selectCategory(link.dataset.showCategory);
+      if (groups.has(selected)) {
+        event.preventDefault();
+        history.replaceState(null, '', `#${selected}`);
+        scrollToMenu();
+      }
+    }),
+  );
   function revealHash() {
     const id = window.location.hash.slice(1);
-    if (groups.has(id)) { selectCategory(id); requestAnimationFrame(scrollToMenu); }
+    if (groups.has(id)) {
+      selectCategory(id);
+      requestAnimationFrame(scrollToMenu);
+    }
     if (id.startsWith('menu-')) {
       const category = categories.find(item => item.id === id);
       if (category) selectCategory(category.dataset.category);
@@ -156,7 +201,11 @@
     if (['allergene', 'allergene-getraenke'].includes(id)) document.getElementById(id).open = true;
   }
   window.addEventListener('hashchange', revealHash);
-  document.querySelectorAll('a[href="#allergene"], a[href="#allergene-getraenke"]').forEach(link => link.addEventListener('click', () => { document.querySelector(link.hash).open = true; }));
+  document.querySelectorAll('a[href="#allergene"], a[href="#allergene-getraenke"]').forEach(link =>
+    link.addEventListener('click', () => {
+      document.querySelector(link.hash).open = true;
+    }),
+  );
   document.querySelector('.menu-toolbar').hidden = false;
   document.querySelector('.menu-group-intro').hidden = false;
   document.body.classList.add('menu-enhanced');

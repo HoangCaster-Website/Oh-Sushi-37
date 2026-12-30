@@ -3,7 +3,15 @@
   const restaurant = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
   const schedule = restaurant.openingHoursSpecification;
   const specialHours = restaurant.specialOpeningHoursSpecification || [];
-  const localClock = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+  const localClock = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Berlin',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  });
   const weekday = new Intl.DateTimeFormat('en-US', {weekday: 'long', timeZone: 'Europe/Berlin'});
   function now() {
     const parts = Object.fromEntries(localClock.formatToParts(new Date()).map(part => [part.type, part.value]));
@@ -29,7 +37,9 @@
   let timer;
   function refresh() {
     const {date} = now();
-    periods.forEach(period => { period.hidden = !!period.dataset.validThrough && date > period.dataset.validThrough; });
+    periods.forEach(period => {
+      period.hidden = !!period.dataset.validThrough && date > period.dataset.validThrough;
+    });
     const active = periods.find(period => validOn({validFrom: period.dataset.validFrom, validThrough: period.dataset.validThrough}, date));
     if (active) document.querySelector('#hero-hours').textContent = active.dataset.shortHours;
     if (promotion) {
@@ -41,9 +51,11 @@
     // Berlin midnight aligns with a UTC minute. Refresh at the next minute boundary,
     // plus immediately when a background tab or a cached page becomes visible again.
     clearTimeout(timer);
-    timer = setTimeout(refresh, 60000 - Date.now() % 60000 + 10);
+    timer = setTimeout(refresh, 60000 - (Date.now() % 60000) + 10);
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
   window.addEventListener('pageshow', refresh);
   refresh();
 })();

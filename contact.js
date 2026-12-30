@@ -23,7 +23,9 @@
       wrapper.hidden = true;
     } catch {
       wrapper.hidden = false;
-      field.value = text; field.focus(); field.select();
+      field.value = text;
+      field.focus();
+      field.select();
       feedback.textContent = 'Bitte kopieren Sie den markierten Text und senden Sie ihn an das Restaurant.';
     }
   }

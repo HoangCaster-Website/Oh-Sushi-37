@@ -7,27 +7,42 @@
   let automaticTimer;
   const active = () => window.RestaurantCalendar.now().date <= dialog.dataset.validThrough;
   function wasShown() {
-    try { return shown || sessionStorage.getItem(key) === 'seen'; }
-    catch { return shown; }
+    try {
+      return shown || sessionStorage.getItem(key) === 'seen';
+    } catch {
+      return shown;
+    }
   }
   function show(trigger) {
     if (!active()) return;
     window.RestaurantDialogs.open(dialog, trigger);
     shown = true;
-    try { sessionStorage.setItem(key, 'seen'); } catch { /* Optional persistence. */ }
+    try {
+      sessionStorage.setItem(key, 'seen');
+    } catch {
+      /* Optional persistence. */
+    }
   }
-  function cancelAutomatic() { clearTimeout(automaticTimer); }
+  function cancelAutomatic() {
+    clearTimeout(automaticTimer);
+  }
   function refresh() {
     const available = active();
-    controls.forEach(control => { control.hidden = !available; });
+    controls.forEach(control => {
+      control.hidden = !available;
+    });
     if (!available) {
       cancelAutomatic();
       window.RestaurantDialogs.close(dialog);
     }
   }
-  controls.forEach(control => control.addEventListener('click', event => {
-    event.preventDefault(); cancelAutomatic(); show(control);
-  }));
+  controls.forEach(control =>
+    control.addEventListener('click', event => {
+      event.preventDefault();
+      cancelAutomatic();
+      show(control);
+    }),
+  );
   dialog.querySelector('[data-holiday-menu]').addEventListener('click', () => {
     window.RestaurantDialogs.close(dialog);
   });
