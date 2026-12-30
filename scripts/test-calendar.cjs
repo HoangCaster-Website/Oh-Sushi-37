@@ -40,4 +40,15 @@ for (const [day, opens, closes] of [
   assert.equal(hours.closes, closes, `${day}: correct closing`);
 }
 assert.equal(calendar.forDate('2026-02-30'), null);
+const min = (h, m) => h * 60 + m;
+const fmt = list => list.map(t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`).join(' ');
+let pickup = calendar.pickupSlots('2026-12-23', min(16, 36));
+assert.equal(pickup.earliest, min(17, 6), 'pickup: now + 30 min');
+assert.equal(pickup.slots[0], min(17, 30), 'pickup: first slot on the half hour after earliest');
+assert.equal(pickup.slots.at(-1), min(22, 0), 'pickup: last slot at closing');
+assert.equal(calendar.pickupSlots('2026-12-23', min(9, 0)).earliest, min(11, 30), 'pickup: not before opening');
+assert.equal(fmt(calendar.pickupSlots('2026-12-23', min(11, 0)).slots.slice(0, 2)), '11:30 12:00', 'pickup: opening slot included');
+assert.equal(calendar.pickupSlots('2026-12-26', min(10, 0)).slots[0], min(17, 0), 'pickup: holiday opening 17:00');
+assert.equal(JSON.stringify(calendar.pickupSlots('2026-12-23', min(21, 40))), '{"earliest":null,"slots":[]}', 'pickup: too late today');
+assert.equal(JSON.stringify(calendar.pickupSlots('2026-12-25', min(12, 0))), '{"earliest":null,"slots":[]}', 'pickup: closed day');
 console.log('Calendar: holiday exceptions, reopening and regular schedules passed.');

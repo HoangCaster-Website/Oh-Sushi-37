@@ -29,7 +29,18 @@
     const day = weekday.format(date);
     return schedule.find(entry => validOn(entry, value) && [].concat(entry.dayOfWeek).some(item => item.split('/').pop() === day)) || null;
   }
-  window.RestaurantCalendar = {now, forDate};
+  const minutes = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+
+  function pickupSlots(date, minutesNow, prep = 30, step = 30) {
+    const hours = forDate(date);
+    if (!hours || hours.opens === hours.closes) return {earliest: null, slots: []};
+    const closes = minutes(hours.closes);
+    const earliest = Math.max(minutesNow + prep, minutes(hours.opens));
+    const slots = [];
+    for (let time = Math.ceil(earliest / step) * step; time <= closes; time += step) slots.push(time);
+    return {earliest: earliest <= closes ? earliest : null, slots};
+  }
+  window.RestaurantCalendar = {now, forDate, pickupSlots};
 
   const periods = [...document.querySelectorAll('[data-hours-period]')];
   const promotion = document.querySelector('#promotion-notice');

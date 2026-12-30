@@ -15,6 +15,7 @@
   const feedback = document.querySelector('#order-feedback');
   const orderForm = document.querySelector('#order-form');
   const whatsappLink = document.querySelector('#whatsapp-order-link');
+  const pickupSelect = document.querySelector('#pickup-time');
   let cart = [];
   let currentDish;
   let toastTimer;
@@ -117,6 +118,7 @@
     feedback.textContent = '';
     whatsappLink.hidden = true;
     document.querySelector('#manual-copy-field').hidden = true;
+    fillPickup();
     if (focusTarget) {
       const button = cartItems.querySelector(`[data-cart-action="${focusTarget.action}"][data-index="${focusTarget.index}"]`);
       const fallback = cartItems.querySelector('[data-cart-action="increase"]') || document.querySelector('#browse-dishes');
@@ -228,6 +230,27 @@
     closeDialog(cartDialog);
     document.querySelector('#menu-content').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   });
+  const clock = minutes => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+  let earliestPickup = null;
+
+  function fillPickup() {
+    const {date, hour, minute} = window.RestaurantCalendar.now();
+    const {earliest, slots} = window.RestaurantCalendar.pickupSlots(date, Number(hour) * 60 + Number(minute));
+    const previous = pickupSelect.value;
+    earliestPickup = earliest;
+    if (earliest === null) {
+      pickupSelect.replaceChildren(new Option('Heute leider keine Abholung mehr möglich', ''));
+    } else {
+      pickupSelect.replaceChildren(
+        new Option('Bitte Abholzeit wählen', ''),
+        new Option(`So bald wie möglich (ab ${clock(earliest)} Uhr)`, 'asap'),
+        ...slots.map(slot => new Option(`${clock(slot)} Uhr`, clock(slot))),
+      );
+      pickupSelect.options[0].disabled = true;
+    }
+    pickupSelect.value = [...pickupSelect.options].some(option => option.value === previous) ? previous : '';
+    return previous;
+  }
   function orderText() {
     const lines = [
       'Bestellanfrage — Oh! Sushi 37',
@@ -246,6 +269,8 @@
     const notes = document.querySelector('#order-notes').value.trim();
     if (name) lines.push('', `Name: ${name}`);
     if (phone) lines.push(`Telefon: ${phone}`);
+    if (pickupSelect.value)
+      lines.push(`Abholung: ${pickupSelect.value === 'asap' ? `so bald wie möglich (frühestens ${clock(earliestPickup)} Uhr)` : `${pickupSelect.value} Uhr`}`);
     if (notes) lines.push('', `Anmerkungen: ${notes}`);
     lines.push('', 'Bitte bestätigen Sie Verfügbarkeit, Übergabe und den Gesamtbetrag. Vielen Dank!');
     return lines.join('\n');
@@ -256,7 +281,13 @@
       const field = document.querySelector(selector);
       field.value = field.value.trim();
     });
-    if (!cart.length || !orderForm.reportValidity()) return;
+    if (!cart.length) return;
+    const chosen = fillPickup();
+    if (chosen && chosen !== pickupSelect.value) {
+      feedback.textContent = 'Die gewählte Abholzeit ist inzwischen nicht mehr möglich. Bitte wählen Sie eine neue Zeit.';
+      return;
+    }
+    if (!orderForm.reportValidity()) return;
     whatsappLink.href = openWhatsApp(orderForm.dataset.whatsappNumber, orderText());
     whatsappLink.hidden = false;
     feedback.textContent =
@@ -267,6 +298,7 @@
     whatsappLink.hidden = true;
   });
   document.querySelector('#copy-order').addEventListener('click', async () => {
+    fillPickup();
     await copyDraft(orderText(), feedback, document.querySelector('#manual-copy-field'), document.querySelector('#manual-order-text'));
   });
   renderCart();
