@@ -1,19 +1,19 @@
-/* Oh! Sushi 37 — monochrome hospitality, editorial type and original food photography. */
+/* Oh! Sushi 37 — warm accents, editorial type and original food photography. */
 :root {
   color-scheme: dark;
   --bg: #0b0b0b;
   --paper: #0b0b0b;
   --dark: #080808;
   --cream: #f5f5f5;
-  --muted: #ababab;
-  --copper: #ededed;
-  --gold: #d2d2d2;
+  --muted: #d0cac1;
+  --copper: #ffac86;
+  --gold: #f5cd83;
   --surface: #1c1c1c;
   --panel: #141414;
   --field-bg: #151515;
   --inverse-bg: #080808;
   --inverse-text: #f5f5f5;
-  --inverse-muted: #b0b0b0;
+  --inverse-muted: #d0cac1;
   --inverse-accent: #dedede;
   --accent-bg: #242424;
   --accent-hover: #d6d6d6;
@@ -273,7 +273,7 @@ h2 {
   gap: 36px;
 }
 .desktop-nav > a {
-  font-size: 12px;
+  font-size: 15px;
   min-height: 44px;
   display: flex;
   align-items: center;
@@ -343,21 +343,42 @@ h2 {
 .promotion-notice time {
   white-space: nowrap;
 }
-.weekly-notice strong {
+.weekly-notice > div > strong {
+  color: var(--gold);
   display: block;
-  font: 600 clamp(25px, 3vw, 36px) / 1.2 var(--serif);
+  font: 600 clamp(32px, 3.4vw, 50px) / 1.15 var(--serif);
+}
+.weekly-notice > p {
+  max-width: 46ch;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.5;
+}
+.weekly-notice > p > span {
+  margin-top: 0.4em;
+  font-size: 0.94em;
+}
+.weekly-notice b {
+  color: var(--gold);
+  white-space: nowrap;
 }
 .weekly-notice .text-link {
+  color: var(--copper);
+  font-size: 15px;
   margin: 7px 0;
 }
 #wochenplan {
   scroll-margin-top: 95px;
 }
+#wochenplan h4 {
+  color: var(--gold);
+}
 #wochenplan dd {
+  color: var(--cream);
+  font-weight: 600;
   text-align: right;
   white-space: nowrap;
 }
-/* A quiet wordmark, framed photography and generous black space. */
+/* A centered wordmark, framed photography and generous black space. */
 .hero {
   padding-top: calc(var(--header-height) + 44px);
   background: var(--bg);
@@ -377,7 +398,7 @@ h2 {
   letter-spacing: 0.21em;
 }
 .hero h1 {
-  font: 600 clamp(66px, 7.6vw, 132px)/1.15 var(--serif);
+  font: 600 clamp(74px, 8.5vw, 146px)/1.15 var(--serif);
   letter-spacing: -0.035em;
   white-space: nowrap;
   display: flex;
@@ -550,7 +571,7 @@ h2 {
   background: var(--line);
 }
 .intro-copy p {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   max-width: 405px;
   line-height: 1.95;
@@ -617,7 +638,7 @@ h2 {
   letter-spacing: -0.04em;
 }
 .selection-heading > p {
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.9;
   color: var(--muted);
   padding-bottom: 8px;
@@ -668,7 +689,7 @@ h2 {
 }
 .dish-preview > p:not(.eyebrow) {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.85;
   margin-top: 13px;
   max-width: 95%;
@@ -738,7 +759,7 @@ h2 {
   color: var(--gold);
 }
 .sharing-copy p {
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.85;
   max-width: 490px;
   color: var(--muted);
@@ -773,7 +794,7 @@ h2 {
   padding-bottom: 8px;
 }
 .menu-heading > div > p {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--muted);
   line-height: 1.9;
 }
@@ -1014,7 +1035,7 @@ h2 {
   min-width: 0;
 }
 .dish-name-wrap h4 {
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.65;
   font-weight: 500;
   letter-spacing: 0.035em;
@@ -1022,13 +1043,13 @@ h2 {
   color: var(--cream);
 }
 .dish-price {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
   margin-left: auto;
 }
 .dish-description {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.85;
   margin-top: 10px;
@@ -1191,7 +1212,7 @@ h2 {
   max-width: 420px;
 }
 .reservation-action > p {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--muted);
 }
 .reservation-form-trigger {
@@ -1250,7 +1271,7 @@ h2 {
   margin-bottom: 35px;
 }
 .contact-location address {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
   margin-bottom: 20px;
 }
@@ -1271,7 +1292,7 @@ h2 {
   justify-content: space-between;
   padding: 7px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 12px;
+  font-size: 16px;
 }
 .hours-period:not([hidden]) + .hours-period {
   border-top: 1px solid var(--line);
@@ -1279,7 +1300,7 @@ h2 {
   margin-top: 28px;
 }
 .hours-period h4 {
-  font: 600 11px/1.7 var(--sans);
+  font: 600 15px/1.7 var(--sans);
   letter-spacing: 0.035em;
   margin-bottom: 12px;
   color: var(--cream);
@@ -1301,7 +1322,7 @@ h2 {
   width: fit-content;
   max-width: 100%;
   min-height: 36px;
-  font-size: 13px;
+  font-size: 15px;
   overflow-wrap: anywhere;
 }
 .contact-direct > a:hover,
@@ -1829,7 +1850,7 @@ body.order-open {
   margin-bottom: 28px;
 }
 .drinks-story-copy > p:not(.eyebrow) {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--muted);
   line-height: 1.9;
   max-width: 330px;
@@ -1924,7 +1945,6 @@ body.order-open {
   }
   .selection-heading > p {
     min-width: 185px;
-    font-size: 12px;
   }
   .sharing-copy {
     padding: 65px var(--gutter);
@@ -1940,9 +1960,6 @@ body.order-open {
   }
   .menu-heading > div {
     max-width: 240px;
-  }
-  .menu-heading > div > p {
-    font-size: 12px;
   }
   .menu-layout {
     grid-template-columns: 185px 1fr;
@@ -2151,7 +2168,7 @@ body.order-open {
     display: flex;
     justify-content: center;
     gap: 0.18em;
-    font-size: clamp(39px, 12vw, 62px);
+    font-size: clamp(42px, 13vw, 72px);
     line-height: 1.2;
     letter-spacing: -0.04em;
     white-space: nowrap;
@@ -2274,7 +2291,6 @@ body.order-open {
     height: 1px;
   }
   .intro-copy p {
-    font-size: 13px;
     line-height: 1.9;
   }
   .intro-copy .text-link {
@@ -2319,7 +2335,6 @@ body.order-open {
     font-size: clamp(43px, 12vw, 65px);
   }
   .selection-heading > p {
-    font-size: 12px;
     margin-top: 24px;
     padding: 0;
     min-width: 0;
@@ -2345,9 +2360,6 @@ body.order-open {
   .preview-price {
     font-size: 13px !important;
   }
-  .dish-preview > p:not(.eyebrow) {
-    font-size: 13px;
-  }
   .preview-bottom .eyebrow {
     font-size: 8px;
   }
@@ -2371,7 +2383,6 @@ body.order-open {
     display: block;
   }
   .sharing-copy p {
-    font-size: 13px;
     margin-bottom: 15px;
   }
   .menu-section .section-top {
@@ -2401,9 +2412,6 @@ body.order-open {
     max-width: 100%;
     margin-top: 24px;
     padding: 0;
-  }
-  .menu-heading > div > p {
-    font-size: 12px;
   }
   .menu-toolbar {
     display: grid;
@@ -2539,19 +2547,14 @@ body.order-open {
     gap: 8px;
   }
   .dish-name-wrap h4 {
-    font-size: 14px;
     line-height: 1.6;
   }
   .dish-code {
     font-size: 8px;
     min-width: 22px;
   }
-  .dish-price {
-    font-size: 13px;
-  }
   .dish-description {
     padding-left: 30px;
-    font-size: 13px;
     margin-top: 9px;
   }
   .dish-variants {
@@ -2604,9 +2607,6 @@ body.order-open {
   .reservation-action {
     justify-self: start;
   }
-  .reservation-action > p {
-    font-size: 12px;
-  }
   .reservation h2 {
     font-size: clamp(60px, 16.5vw, 83px);
     margin-top: 25px;
@@ -2643,7 +2643,6 @@ body.order-open {
     margin-bottom: 27px;
   }
   .contact-location address {
-    font-size: 13px;
     margin-bottom: 15px;
   }
   .contact-details {
@@ -2657,13 +2656,11 @@ body.order-open {
   }
   .hours dl > div {
     padding: 9px 0;
-    font-size: 12px;
   }
   .contact-direct > a {
     min-height: 44px;
     display: flex;
     align-items: center;
-    font-size: 12px;
   }
   .social-links {
     margin-top: 3px;
@@ -2893,7 +2890,7 @@ body.order-open {
     font-size: 17px;
   }
   .hero h1 {
-    font-size: 39px;
+    font-size: 42px;
   }
   .hero-kicker .eyebrow {
     font-size: 6px;
@@ -2930,9 +2927,6 @@ body.order-open {
   }
   .category-heading h3 {
     font-size: 27px;
-  }
-  .dish-name-wrap h4 {
-    font-size: 12px;
   }
   .dish-top {
     gap: 6px;
